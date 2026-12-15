@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: pokemon-amaris-api
+    runtime: docker
+    branch: main
+    plan: starter
+    dockerContext: .
+    dockerfilePath: apps/backend/Dockerfile
+    preDeployCommand: ./node_modules/.bin/prisma migrate deploy
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    domains:
+      - api.pokemon-amaris.jcvegab.dev
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: '3000'
+      - key: LOG_LEVEL
+        value: info
+      - key: POKEAPI_BASE_URL
+        value: https://pokeapi.co/api/v2
+      - key: POKEAPI_TIMEOUT_MS
+        value: '5000'
+      - key: ALLOWED_HOSTS
+        value: api.pokemon-amaris.jcvegab.dev
+      - key: CORS_ORIGIN_MAIN
+        value: https://pokemon-amaris.jcvegab.dev
+      - key: CORS_ORIGIN_REGEX
+        value: '^https://.*-joseph-vegas-projects\.vercel\.app$'

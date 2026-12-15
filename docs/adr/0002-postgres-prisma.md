@@ -13,10 +13,9 @@ candidate can pick any database (relational or not).
 - PostgreSQL 17 was the initial choice. Compose and CI now use
   PostgreSQL 18 (`postgres:18-alpine`).
 - Prisma 7.9.1 as the ORM; client generated at build time with the PostgreSQL driver adapter.
-- `prisma db push` for schema sync (no migrations, per
-  `DEFINITION.md`). In Docker Compose, the one-shot `db-init`
-  service owns schema initialization before the backend starts (see
-  ADR `0011`).
+- In Docker Compose, the one-shot `db-init` service uses `prisma db push`
+  before the backend starts (see ADR `0011`). Render and CI apply versioned
+  migrations with `prisma migrate deploy`.
 - Schema: single `pokemons` table, `name` is `UNIQUE` to make
   concurrent writes recoverable.
 

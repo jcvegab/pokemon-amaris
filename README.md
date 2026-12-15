@@ -8,7 +8,7 @@ como monorepo `pnpm` con backend, frontend, PostgreSQL y Docker Compose.
 
 - Backend NestJS 12 con `POST /pokemon`, `GET /health` y Swagger en `/docs`.
 - Frontend React 19 con UI tipo Pokédex y proxy `/api/*` hacia backend.
-- PostgreSQL 18 + Prisma 7.10.1, sin migraciones; se usa `prisma db push`.
+- PostgreSQL 18 + Prisma 7.10.1 con `prisma db push` en local y migraciones en Render.
 - Tests unitarios/integración con cobertura global mayor a 85%.
 - CI con GitHub Actions, artefactos de cobertura y OpenAPI.
 - Documentación de arquitectura, ADRs y diagramas Mermaid.
@@ -215,6 +215,12 @@ Ejemplo:
 }
 ```
 
+## Despliegue
+
+El frontend se sirve en Vercel, el backend en Render y la base de datos está en Neon.
+La [guía de despliegue](docs/deployment.md) detalla las variables, los dominios y
+las comprobaciones de CORS.
+
 ## Pruebas Y Calidad
 
 Comandos globales:
@@ -267,7 +273,7 @@ GitHub Actions ejecuta en cada PR y push a `main`:
 
 - `ci/backend`: install, generación Prisma, typecheck, lint, coverage, build, artefactos de coverage/dist.
 - `ci/frontend`: install, typecheck, lint, coverage, build, artefactos de coverage/dist.
-- `ci/backend-openapi`: Postgres efímero, `prisma:push`, arranque de backend y publicación de `openapi.json`.
+- `ci/backend-openapi`: Postgres efímero, `prisma:migrate:deploy`, arranque de backend y publicación de `openapi.json`.
 - `ci/summary`: resumen de checks y cobertura en PR.
 - `docker/build-images`: buildx para imágenes backend/frontend.
 - `codeql/analyze`: análisis opcional.
