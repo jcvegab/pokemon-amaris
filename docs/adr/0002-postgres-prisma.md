@@ -10,7 +10,8 @@ candidate can pick any database (relational or not).
 
 ## Decision
 
-- PostgreSQL 17 (`postgres:17-alpine` in Compose).
+- PostgreSQL 17 was the initial choice. Compose and CI now use
+  PostgreSQL 18 (`postgres:18-alpine`).
 - Prisma 7.9.1 as the ORM; client generated at build time with the PostgreSQL driver adapter.
 - `prisma db push` for schema sync (no migrations, per
   `DEFINITION.md`). In Docker Compose, the one-shot `db-init`

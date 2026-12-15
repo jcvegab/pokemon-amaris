@@ -146,7 +146,7 @@ flowchart LR
     end
 
     subgraph External[Datos externos]
-        Postgres[(PostgreSQL 17)]
+        Postgres[(PostgreSQL 18)]
         PokeAPI[(PokeAPI)]
     end
 

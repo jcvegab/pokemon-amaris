@@ -8,7 +8,7 @@ como monorepo `pnpm` con backend, frontend, PostgreSQL y Docker Compose.
 
 - Backend NestJS 12 con `POST /pokemon`, `GET /health` y Swagger en `/docs`.
 - Frontend React 19 con UI tipo Pokédex y proxy `/api/*` hacia backend.
-- PostgreSQL 17 + Prisma 7.10.1, sin migraciones; se usa `prisma db push`.
+- PostgreSQL 18 + Prisma 7.10.1, sin migraciones; se usa `prisma db push`.
 - Tests unitarios/integración con cobertura global mayor a 85%.
 - CI con GitHub Actions, artefactos de cobertura y OpenAPI.
 - Documentación de arquitectura, ADRs y diagramas Mermaid.
@@ -40,7 +40,7 @@ Ver diagramas completos en [`docs/DIAGRAM.md`](docs/DIAGRAM.md).
 | Monorepo     | pnpm 12.15.0 workspaces                      |
 | Runtime      | Node 24 (>=24.9)                             |
 | Backend      | NestJS 12, TypeScript 6, CommonJS (NodeNext) |
-| ORM / DB     | Prisma 7.10.1, PostgreSQL 17                 |
+| ORM / DB     | Prisma 7.10.1, PostgreSQL 18                 |
 | Frontend     | React 19, Vite 8, TypeScript 6, Tailwind 4   |
 | Tests        | Jest, Vitest, Testing Library                |
 | Contenedores | Docker Compose, node:24-alpine, nginx:alpine |
@@ -70,6 +70,9 @@ Servicios:
 | Health backend | `http://localhost:3000/health`    |
 | Swagger        | `http://localhost:3000/docs`      |
 | OpenAPI JSON   | `http://localhost:3000/docs-json` |
+
+PostgreSQL 18 usa el volumen `pokemon-db-data`. Si tienes datos de PostgreSQL 17
+en `postgres-data`, exporta la base de la versión 17 y restaura la copia en la 18.
 
 Para limpiar todo y levantar desde cero:
 
