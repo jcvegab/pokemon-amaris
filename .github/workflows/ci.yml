@@ -120,7 +120,7 @@ jobs:
     needs: backend
     services:
       postgres:
-        image: postgres:17-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_USER: pokemon
           POSTGRES_PASSWORD: pokemon
@@ -128,7 +128,7 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U pokemon -d pokemon"
+          --health-cmd "pg_isready -h 127.0.0.1 -U pokemon -d pokemon"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 6
@@ -164,8 +164,8 @@ jobs:
       - name: Generate Prisma client
         run: pnpm --filter @pokemon-amaris/backend prisma:generate
 
-      - name: Push Prisma schema
-        run: pnpm --filter @pokemon-amaris/backend prisma:push
+      - name: Apply Prisma migrations
+        run: pnpm --filter @pokemon-amaris/backend prisma:migrate:deploy
 
       - name: Start backend
         run: |

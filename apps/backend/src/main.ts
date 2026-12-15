@@ -1,16 +1,21 @@
 import 'reflect-metadata';
 import { ValidationPipe } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { Logger as PinoLogger } from 'nestjs-pino';
 import { AppModule } from './app.module';
+import type { EnvVars } from './config/env.schema';
+import { configureHttpPolicy } from './config/http-policy';
 import { HttpErrorFilter } from './Contexts/Shared/infrastructure/http/HttpErrorFilter';
 
 export async function bootstrap(): Promise<void> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     bufferLogs: true,
   });
+  const config = app.get<ConfigService<EnvVars, true>>(ConfigService);
+  configureHttpPolicy(app, config);
   app.useLogger(app.get(PinoLogger));
   app.useGlobalPipes(
     new ValidationPipe({
@@ -35,8 +40,7 @@ export async function bootstrap(): Promise<void> {
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('docs', app, document);
 
-  const port = Number(process.env['PORT'] ?? 3000);
-  await app.listen(port);
+  await app.listen(config.get('PORT', { infer: true }), '0.0.0.0');
 }
 
 if (require.main === module) {

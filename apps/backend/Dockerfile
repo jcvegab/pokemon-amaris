@@ -40,9 +40,12 @@ RUN corepack enable \
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/backend/package.json apps/backend/
 
-RUN pnpm install --prod --ignore-scripts --frozen-lockfile --filter @pokemon-amaris/backend...
+RUN pnpm install --prod --ignore-scripts --frozen-lockfile --filter @pokemon-amaris/backend... \
+    && pnpm --filter @pokemon-amaris/backend rebuild @prisma/engines
 
 COPY --from=builder /app/apps/backend/dist apps/backend/dist
+COPY --from=builder /app/apps/backend/prisma.config.ts apps/backend/
+COPY --from=builder /app/apps/backend/prisma apps/backend/prisma
 
 WORKDIR /app/apps/backend
 USER app
