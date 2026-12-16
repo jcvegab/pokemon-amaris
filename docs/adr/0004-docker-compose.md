@@ -12,7 +12,7 @@ frontend, and database with no manual steps.
 ## Decision
 
 - Four services in `docker-compose.yml`:
-  - `db`: `postgres:17-alpine` with a `pg_isready` healthcheck.
+  - `db`: `postgres:18-alpine` with a `pg_isready` healthcheck over TCP.
   - `db-init`: `node:24-alpine` that runs `prisma db push` once and exits.
   - `backend`: built from `apps/backend/Dockerfile`, depends on
     `db-init` completing successfully, exposes `3000`.
@@ -32,7 +32,7 @@ frontend, and database with no manual steps.
 ## Consequences
 
 - `docker compose up --build` brings the whole stack online.
-- Restart of the backend container does not lose data (`pgdata` volume).
+- PostgreSQL data persists in the `pokemon-db-data` volume.
 - `db-init` is a one-shot; the backend waits for it, not for the DB
   socket directly.
 - El proxy genérico `/api/*` cubre endpoints futuros sin cambios

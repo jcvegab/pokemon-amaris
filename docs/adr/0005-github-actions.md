@@ -22,7 +22,7 @@ on every PR and produce the OpenAPI spec as a build artefact.
   - `ci/frontend`: same flow for frontend. Uploads
     `apps/frontend/coverage` and `apps/frontend/dist`.
   - `ci/backend-openapi`: downloads backend `dist`, generates Prisma
-    Client, pushes schema to a Postgres 17 service, starts
+    Client, applies Prisma migrations to a Postgres 18 service, starts
     `node apps/backend/dist/main.js`, waits for `/docs-json` and
     uploads `openapi.json`.
   - `ci/summary`: extracts line, branch and function coverage from
